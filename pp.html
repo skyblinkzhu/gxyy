@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            /* 给 body 加上相对定位，以确保后续层级正常 */
+            position: relative; 
+            min-height: 100vh;
+        }
+
+        /* --- 新增：全局背景模糊效果 --- */
+        body::before {
+            content: "";
+            position: fixed;
+            /* 边缘往外扩一点，防止模糊后边缘发虚漏出白边 */
+            top: -20px; left: -20px; right: -20px; bottom: -20px; 
+            background-image: url('https://tse4-mm.cn.bing.net/th/id/OIP-C.UeHy223icNOp9kmTYKooGQHaJ4?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3');
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px); /* 这里的数值越大，背景越模糊，你可以自己调整 */
+            z-index: -1; /* 保证背景永远在最底层，不遮挡任何内容 */
+            opacity: 0.85; /*稍微调整透明度让前面内容更清晰*/
+        }
+
+        #para {
+            text-align: center;
+            background-image: url('./1.jpg');
+            background-repeat: repeat-x;
+            color: white;
+        }
+        .right {
+            background: url(https://pic.pngsucai.com/00/92/59/e30428fad4e3e293.webp) repeat-x lightblue bottom scroll;
+            text-align: right;
+        }
+        p {
+            background-color: lightskyblue;
+            font-size: 20px;
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+        }
+        a.one:link    { color: red; }
+        a.one:visited { color: blue; }
+        a.one:hover   { color: orange; }
+        a.one:active  { color: green; }
+
+        @keyframes spiralIn {
+            0%   { opacity:0; transform: translate(-50%,-50%) rotate(var(--rot)) scale(0); }
+            75%  { opacity:1; transform: translate(-50%,-50%) rotate(calc(var(--rot) * -0.03)) scale(1.05); }
+            100% { opacity:1; transform: translate(-50%,-50%) rotate(0deg) scale(1); }
+        }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 640px;
+        }
+
+        /* 所有图片统一 180×180，中心对齐定位 */
+        .album {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid rgba(255,255,255,0.6);
+            box-sizing: border-box;
+            transform: translate(-50%, -50%);
+            animation: spiralIn 1s cubic-bezier(0.16,1,0.3,1) both;
+            animation-delay: var(--delay);
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* 稍微加了点阴影，在背景上更有立体感 */
+        }
+        .album:hover {
+            filter: brightness(1.15);
+            z-index: 99 !important;
+            transition: filter 0.15s;
+        }
+        a { text-decoration: none; }
+    </style>
+    <title>Bad Bitch Academy</title>
+</head>
+<body>
+    <h1 style="text-align:center; text-shadow: 2px 2px 4px rgba(255,255,255,0.7);">Welcome To The Bad Bitch Academy</h1>
+    <p id="para">Are you bitch?</p>
+    <p class="right">Come here to become a bad bitch!</p>
+    <p>Listening to these songs will make you a bad bitch!</p>
+    <br>
+    <div style="text-align: center;">
+        <a href="https://www.bilibili.com/video/BV1GdA2zGEpL/?spm_id_from=333.1387.favlist.content.click" target="_blank" class="one" style="font-size: 22px; font-weight: bold; background: rgba(255,255,255,0.6); padding: 5px 15px; border-radius: 5px;">Gulp</a>
+    </div>
+    <br>
+
+    <div class="stage" id="stage">
+        <a href="https://www.bilibili.com/video/BV19xsVzuE8N/?spm_id_from=333.337.search-card.all.click" target="_blank">
+            <div class="album" id="a0" style="--delay:0.0s;--rot:720deg;z-index:6;
+                background-image:url('./album cover/cupcaKke.jpg');"></div>
+        </a>
+
+        <a href="https://www.bilibili.com/video/BV1sT4y1j7iN/?spm_id_from=333.337.search-card.all.click" target="_blank">
+            <div class="album" id="a1" style="--delay:0.28s;--rot:660deg;z-index:5;
+                background-image:url('./album cover/你的名字.jpg');"></div>
+        </a>
+
+        <a href="https://www.bilibili.com/video/BV1eM9yY9Epg/?spm_id_from=333.337.search-card.all.click" target="_blank">
+            <div class="album" id="a2" style="--delay:0.56s;--rot:600deg;z-index:4;
+                background-image:url('./album cover/Ruby.jpg');"></div>
+        </a>
+
+        <a href="https://www.bilibili.com/video/BV1Q9o9YREKL/?spm_id_from=333.337.search-card.all.click" target="_blank">
+            <div class="album" id="a3" style="--delay:0.84s;--rot:540deg;z-index:3;
+                background-image:url('./album cover/eternal sunshine.jpg');"></div>
+        </a>
+
+        <a href="https://www.bilibili.com/video/BV131421y7dR/?spm_id_from=333.337.search-card.all.click" target="_blank">
+            <div class="album" id="a4" style="--delay:1.12s;--rot:480deg;z-index:2;
+                background-image:url('./album cover/brat.jpg');"></div>
+        </a>
+
+        <a href="https://www.bilibili.com/video/BV1qU9AYLEbG/?spm_id_from=333.337.search-card.all.click" target="_blank">
+            <div class="album" id="a5" style="--delay:1.4s;--rot:420deg;z-index:1;
+                background-image:url('./album cover/Alter Ego.jpg');"></div>
+        </a>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 50px;">
+        <a href="https://www.bilibili.com/video/BV1jFxYeVE9D/?spm_id_from=333.337.search-card.all.click" target="_blank" class="one" style="font-size: 24px; font-weight: bold; background-color: rgba(255,255,255,0.6); padding: 10px 30px; border-radius: 8px;">gxyy</a>
+    </div>
+
+    <script>
+        const SIZE = 180;             // 图片尺寸
+        const OVERLAP = SIZE / 6;     // 遮挡部分 (30px)
+        const R = SIZE - OVERLAP;     // 圆的半径 (150px)，刚好让相邻图片遮住 30px
+        const CY = 320;               // 垂直中心
+
+        const ids = ['a0','a1','a2','a3','a4','a5'];
+
+        function layout() {
+            const cx = document.getElementById('stage').offsetWidth / 2;
+            
+            ids.forEach((id, i) => {
+                const el = document.getElementById(id);
+                // 从12点钟方向(-90度)开始，每张图顺时针增加60度 (360 / 6)
+                const deg = -90 + i * 60; 
+                const rad = deg * Math.PI / 180;
+                
+                // 计算圆上的 x 和 y 坐标
+                el.style.left = (cx + R * Math.cos(rad)) + 'px';
+                el.style.top  = (CY + R * Math.sin(rad)) + 'px';
+            });
+        }
+
+        layout();
+        window.addEventListener('resize', layout);
+    </script>
+</body>
+</html>
